@@ -1,3 +1,4 @@
 databaseChangeLog:
-  - include:
-      file: db/changelog/2026/02/23-create-measurement.yaml
+  - includeAll:
+      path: db/changelog/2026/
+

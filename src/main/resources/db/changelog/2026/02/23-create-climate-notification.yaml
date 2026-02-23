@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 23-create-climate-notification
+      author: popkov
+      changes:
+        - createTable:
+            tableName: climate_notification
+            columns:
+              - column:
+                  name: id
+                  type: serial
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: device_id
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: report_data
+                  type: jsonb
+                  constraints:
+                    nullable: false
+              - column:
+                  name: ai_message
+                  type: text
+              - column:
+                  name: status
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_datetime
+                  type: timestamptz
+                  constraints:
+                    nullable: false

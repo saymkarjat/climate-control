@@ -1,16 +1,19 @@
 package com.saymk.climate.climatecontrol.scheduled
 
+import com.saymk.climate.climatecontrol.service.ClimateNotificationService
 import com.saymk.climate.climatecontrol.service.ClimateReportService
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Component
 
 @Component
 class ClimateReportTask(
-   private val climateReportService: ClimateReportService
+    private val climateReportService: ClimateReportService,
+    private val climateNotificationService: ClimateNotificationService
 ) {
 
     @Scheduled(cron = "\${application.climate-report.cron}")
     fun createReport() {
-        climateReportService.createReport()
+        val report = climateReportService.createReport()
+        climateNotificationService.create(report)
     }
 }
