@@ -1,9 +1,18 @@
 package com.saymk.climate.climatecontrol.config
 
 import org.springframework.boot.context.properties.ConfigurationProperties
+import java.math.BigDecimal
 
-@ConfigurationProperties(prefix = "spring.application.climate-report")
+@ConfigurationProperties(prefix = "application.climate-report")
 data class ClimateReportConfig(
     val cron: String,
-    val lastHours: Int
+    val lastHours: Int,
+    val thresholds: Thresholds,
+    val trendThresholdPercent: Int
+)
+
+data class Thresholds(
+    val co2Ppm: Int,
+    val temperature: BigDecimal,
+    val humidity: BigDecimal
 )

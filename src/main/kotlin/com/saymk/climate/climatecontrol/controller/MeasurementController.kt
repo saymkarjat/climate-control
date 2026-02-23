@@ -1,6 +1,6 @@
 package com.saymk.climate.climatecontrol.controller
 
-import com.saymk.climate.climatecontrol.dto.MeasurementRequest
+import com.saymk.climate.climatecontrol.dto.request.MeasurementRequest
 import com.saymk.climate.climatecontrol.service.MeasurementService
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.PostMapping

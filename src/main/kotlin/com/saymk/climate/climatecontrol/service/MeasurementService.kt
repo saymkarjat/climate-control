@@ -1,6 +1,6 @@
 package com.saymk.climate.climatecontrol.service
 
-import com.saymk.climate.climatecontrol.dto.MeasurementRequest
+import com.saymk.climate.climatecontrol.dto.request.MeasurementRequest
 import com.saymk.climate.climatecontrol.entity.Measurement
 import com.saymk.climate.climatecontrol.repository.MeasurementRepository
 import com.saymk.climate.climatecontrol.util.ZonedDateTimeProvider
@@ -26,5 +26,6 @@ class MeasurementService(
         val now = zonedDateTimeProvider.now()
         val from = now.minusHours(lastHours.toLong())
         return measurementRepository.findByCreatedDatetimeBetween(from, now)
+            .sortedBy { it.id }
     }
 }

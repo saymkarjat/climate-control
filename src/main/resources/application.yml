@@ -4,9 +4,6 @@ settings:
 spring:
   application:
     name: climate-control
-    climate-report:
-      cron: "0 0 * * * *"
-      last-hours: 1
   datasource:
     url: jdbc:postgresql://localhost:5433/climate_control
     username: popkov
@@ -17,3 +14,13 @@ spring:
     open-in-view: false
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
+
+application:
+  climate-report:
+    cron: "0 0 * * * *"
+    last-hours: 1
+    thresholds:
+      co2-ppm: 50
+      temperature: 1.0
+      humidity: 5.0
+    trend-threshold-percent: 5

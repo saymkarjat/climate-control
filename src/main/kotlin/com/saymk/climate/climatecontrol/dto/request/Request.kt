@@ -1,4 +1,4 @@
-package com.saymk.climate.climatecontrol.dto
+package com.saymk.climate.climatecontrol.dto.request
 
 import java.math.BigDecimal
 
