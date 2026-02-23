@@ -4,6 +4,14 @@ settings:
 spring:
   application:
     name: climate-control
+  ai:
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY}
+      chat:
+        options:
+          model: claude-sonnet-4-5
+          max-tokens: 500
+          temperature: 0.7
   datasource:
     url: jdbc:postgresql://localhost:5433/climate_control
     username: popkov
@@ -24,3 +32,5 @@ application:
       temperature: 1.0
       humidity: 5.0
     trend-threshold-percent: 5
+  ai-processing:
+    cron: "0 5 * * * *"
