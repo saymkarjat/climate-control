@@ -13,7 +13,8 @@ import java.math.RoundingMode
 
 @Service
 class ClimateReportService(
-    private val config: ClimateReportConfig
+    private val config: ClimateReportConfig,
+    private val measurementService: MeasurementService
 ) {
     companion object {
         const val METRIC_CO2 = "co2"
@@ -21,16 +22,21 @@ class ClimateReportService(
         const val METRIC_HUMIDITY = "humidity"
     }
 
-    fun buildReport(measurements: List<Measurement>) = ClimateReport(
-        deviceId = measurements.first().deviceId,
-        periodStart = measurements.first().createdDatetime,
-        periodEnd = measurements.last().createdDatetime,
-        totalReadings = measurements.size,
-        co2 = buildMetricReport(measurements) { it.co2Ppm.toBigDecimal() },
-        temperature = buildMetricReport(measurements) { it.temperature },
-        humidity = buildMetricReport(measurements) { it.humidity },
-        events = detectSignificantChanges(measurements)
-    )
+
+    fun createReport(): ClimateReport {
+        val measurements = measurementService.findRecentMeasurements(config.lastHours)
+
+        return ClimateReport(
+            deviceId = measurements.first().deviceId,
+            periodStart = measurements.first().createdDatetime,
+            periodEnd = measurements.last().createdDatetime,
+            totalReadings = measurements.size,
+            co2 = buildMetricReport(measurements) { it.co2Ppm.toBigDecimal() },
+            temperature = buildMetricReport(measurements) { it.temperature },
+            humidity = buildMetricReport(measurements) { it.humidity },
+            events = detectSignificantChanges(measurements)
+        )
+    }
 
     private fun buildMetricReport(
         measurements: List<Measurement>,
