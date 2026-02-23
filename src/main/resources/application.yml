@@ -4,6 +4,9 @@ settings:
 spring:
   application:
     name: climate-control
+    climate-report:
+      cron: "0 0 * * * *"
+      last-hours: 1
   datasource:
     url: jdbc:postgresql://localhost:5433/climate_control
     username: popkov
