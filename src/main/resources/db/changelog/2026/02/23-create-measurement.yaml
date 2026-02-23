@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 23-create-measurement
+      author: popkov
+      changes:
+        - createTable:
+            tableName: measurement
+            columns:
+              - column:
+                  name: id
+                  type: serial
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: device_id
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: co2_ppm
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: temperature
+                  type: numeric(4,1)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: humidity
+                  type: numeric(4,1)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_datetime
+                  type: timestamptz
+                  constraints:
+                    nullable: false

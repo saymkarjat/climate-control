@@ -1,0 +1,16 @@
+settings:
+  timezone: Europe/Moscow
+
+spring:
+  application:
+    name: climate-control
+  datasource:
+    url: jdbc:postgresql://localhost:5433/climate_control
+    username: popkov
+    password: secret
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
