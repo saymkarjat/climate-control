@@ -32,6 +32,13 @@ class ClimateNotificationService(
         climateNotificationRepository.save(notification)
     }
 
+    @Transactional
+    fun handleDelivery(notificationId: Int) {
+        val notification = findById(notificationId)
+        notification.markDelivered()
+        climateNotificationRepository.save(notification)
+    }
+
     fun findById(id: Int): ClimateNotification =
         climateNotificationRepository.findById(id)
             .orElseThrow { NoSuchElementException("Notification $id not found") }

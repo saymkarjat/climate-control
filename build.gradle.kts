@@ -34,6 +34,7 @@ dependencies {
     implementation("org.springframework.ai:spring-ai-starter-model-anthropic:2.0.0-M2")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("tools.jackson.module:jackson-module-kotlin")
+    implementation("org.telegram:telegrambots-client:9.2.0")
     developmentOnly("org.springframework.boot:spring-boot-docker-compose")
     runtimeOnly("io.micrometer:micrometer-registry-prometheus")
     runtimeOnly("org.postgresql:postgresql")
