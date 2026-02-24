@@ -23,8 +23,9 @@ class ClimateReportService(
     }
 
 
-    fun createReport(): ClimateReport {
+    fun createReport(): ClimateReport? {
         val measurements = measurementService.findRecentMeasurements(config.lastHours)
+        if (measurements.isEmpty()) return null
 
         return ClimateReport(
             deviceId = measurements.first().deviceId,

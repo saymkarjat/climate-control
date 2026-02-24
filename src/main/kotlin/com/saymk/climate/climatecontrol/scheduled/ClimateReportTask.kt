@@ -24,7 +24,7 @@ class ClimateReportTask(
 
     @Scheduled(cron = "\${application.climate-report.cron}")
     fun createReport() {
-        val report = climateReportService.createReport()
+        val report = climateReportService.createReport() ?: return
         transactionTemplate.executeWithoutResult {
             val notificationId = climateNotificationService.create(report)
             eventPublisher.publishEvent(NotificationCreatedEvent(notificationId))
