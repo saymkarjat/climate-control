@@ -25,6 +25,7 @@ spring:
 
 application:
   climate-report:
+    enabled: true
     cron: "0 0 * * * *"
     last-hours: 1
     thresholds:
@@ -32,5 +33,6 @@ application:
       temperature: 1.0
       humidity: 5.0
     trend-threshold-percent: 5
-  ai-processing:
-    cron: "0 5 * * * *"
+  notification-retry:
+    enabled: true
+    cron: "0 */10 * * * *"

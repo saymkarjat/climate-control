@@ -5,6 +5,7 @@ import java.math.BigDecimal
 
 @ConfigurationProperties(prefix = "application.climate-report")
 data class ClimateReportConfig(
+    val enabled : Boolean = false,
     val cron: String,
     val lastHours: Int,
     val thresholds: Thresholds,
