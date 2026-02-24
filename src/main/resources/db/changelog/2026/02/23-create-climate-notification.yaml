@@ -22,7 +22,7 @@ databaseChangeLog:
                   constraints:
                     nullable: false
               - column:
-                  name: ai_message
+                  name: ai_response
                   type: text
               - column:
                   name: status
