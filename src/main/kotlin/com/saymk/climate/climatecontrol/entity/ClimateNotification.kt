@@ -24,10 +24,32 @@ class ClimateNotification(
     var status: ClimateNotificationStatus = ClimateNotificationStatus.REPORT_CREATED
 ) : BaseEntity<Int>() {
     var aiResponse: String? = null
+
+    fun markAiProcessed(response: String) {
+        transitionTo(ClimateNotificationStatus.AI_PROCESSED)
+        this.aiResponse = response
+    }
+
+    fun markDelivered() {
+        transitionTo(ClimateNotificationStatus.DELIVERED)
+    }
+
+    private fun transitionTo(target: ClimateNotificationStatus) {
+        check(target in status.allowedTransitions()) {
+            "Cannot transition from $status to $target"
+        }
+        this.status = target
+    }
 }
 
 enum class ClimateNotificationStatus {
     REPORT_CREATED,
     AI_PROCESSED,
-    DELIVERED
+    DELIVERED;
+
+    fun allowedTransitions(): Set<ClimateNotificationStatus> = when (this) {
+        REPORT_CREATED -> setOf(AI_PROCESSED)
+        AI_PROCESSED -> setOf(DELIVERED)
+        DELIVERED -> emptySet()
+    }
 }
