@@ -36,6 +36,11 @@ application:
   notification-retry:
     enabled: true
     cron: "0 */10 * * * *"
+  daily-summary:
+    enabled: true
+    cron: "0 0 22 * * *"
+    start-hour: 6
+    end-hour: 22
   measurement-cleanup:
     enabled: true
     cron: "0 1 0 * * *"

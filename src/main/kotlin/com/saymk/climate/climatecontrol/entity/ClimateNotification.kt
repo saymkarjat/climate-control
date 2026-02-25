@@ -21,6 +21,9 @@ class ClimateNotification(
     val reportData: String,
 
     @Enumerated(EnumType.STRING)
+    val notificationType: NotificationType = NotificationType.HOURLY_REPORT,
+
+    @Enumerated(EnumType.STRING)
     var status: ClimateNotificationStatus = ClimateNotificationStatus.REPORT_CREATED
 ) : BaseEntity<Int>() {
     var aiResponse: String? = null
@@ -52,4 +55,9 @@ enum class ClimateNotificationStatus {
         AI_PROCESSED -> setOf(DELIVERED)
         DELIVERED -> emptySet()
     }
+}
+
+enum class NotificationType {
+    HOURLY_REPORT,
+    DAILY_SUMMARY
 }

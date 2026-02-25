@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 25-add-notification-type
+      author: popkov
+      changes:
+        - addColumn:
+            tableName: climate_notification
+            columns:
+              - column:
+                  name: notification_type
+                  type: varchar(50)
+                  defaultValue: HOURLY_REPORT
+                  constraints:
+                    nullable: false

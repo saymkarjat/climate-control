@@ -1,6 +1,9 @@
 package com.saymk.climate.climatecontrol.listener
 
 import com.saymk.climate.climatecontrol.client.AiClient
+import com.saymk.climate.climatecontrol.dto.ClimateReport
+import com.saymk.climate.climatecontrol.entity.ClimateNotification
+import com.saymk.climate.climatecontrol.entity.NotificationType
 import com.saymk.climate.climatecontrol.event.AiProcessingCompletedEvent
 import com.saymk.climate.climatecontrol.event.NotificationCreatedEvent
 import com.saymk.climate.climatecontrol.service.ClimateNotificationService
@@ -12,6 +15,7 @@ import org.springframework.stereotype.Component
 import org.springframework.transaction.event.TransactionPhase
 import org.springframework.transaction.event.TransactionalEventListener
 import org.springframework.transaction.support.TransactionTemplate
+import tools.jackson.databind.ObjectMapper
 
 @Component
 class AiProcessingListener(
@@ -19,7 +23,8 @@ class AiProcessingListener(
     private val promptService: PromptService,
     private val aiClient: AiClient,
     private val eventPublisher: ApplicationEventPublisher,
-    private val transactionTemplate: TransactionTemplate
+    private val transactionTemplate: TransactionTemplate,
+    private val objectMapper: ObjectMapper
 ) {
     companion object {
         private val log = LoggerFactory.getLogger(AiProcessingListener::class.java)
@@ -32,7 +37,7 @@ class AiProcessingListener(
             val notification = climateNotificationService.findById(
                 event.notificationId
             )
-            val prompt = promptService.buildPrompt(notification)
+            val prompt = buildPrompt(notification)
             val aiResponse = aiClient.ask(prompt)
             transactionTemplate.executeWithoutResult {
                 climateNotificationService.handleAiResponse(
@@ -50,4 +55,24 @@ class AiProcessingListener(
             )
         }
     }
+
+    private fun buildPrompt(notification: ClimateNotification): String =
+        when (notification.notificationType) {
+            NotificationType.HOURLY_REPORT -> {
+                val report = objectMapper.readValue(
+                    notification.reportData,
+                    ClimateReport::class.java
+                )
+                promptService.buildHourlyPrompt(report)
+            }
+            NotificationType.DAILY_SUMMARY -> {
+                val type = objectMapper.typeFactory
+                    .constructCollectionType(
+                        List::class.java,
+                        ClimateReport::class.java
+                    )
+                val reports = objectMapper.readValue<List<ClimateReport>>(notification.reportData, type)
+                promptService.buildDailySummaryPrompt(reports)
+            }
+        }
 }
