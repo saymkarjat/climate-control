@@ -8,4 +8,6 @@ interface MeasurementRepository : JpaRepository<Measurement, Int> {
     fun findByCreatedDatetimeBetween(
         from: ZonedDateTime, to: ZonedDateTime
     ): List<Measurement>
+
+    fun deleteByCreatedDatetimeBefore(cutoff: ZonedDateTime): Int
 }

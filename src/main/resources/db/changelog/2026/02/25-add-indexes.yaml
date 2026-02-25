@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - changeSet:
+      id: 25-add-measurement-created-datetime-idx
+      author: popkov
+      runInTransaction: false
+      changes:
+        - sql:
+            sql: >-
+              CREATE INDEX CONCURRENTLY IF NOT EXISTS
+              idx_measurement_created_datetime
+              ON measurement (created_datetime)
+
+  - changeSet:
+      id: 25-add-climate-notification-status-idx
+      author: popkov
+      runInTransaction: false
+      changes:
+        - sql:
+            sql: >-
+              CREATE INDEX CONCURRENTLY IF NOT EXISTS
+              idx_climate_notification_status
+              ON climate_notification (status)

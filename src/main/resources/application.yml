@@ -36,6 +36,10 @@ application:
   notification-retry:
     enabled: true
     cron: "0 */10 * * * *"
+  measurement-cleanup:
+    enabled: true
+    cron: "0 1 0 * * *"
+    retention-days: 1
   telegram:
     token: ${BOT_TOKEN}
     chat-id: ${BOT_CHAT_ID}
