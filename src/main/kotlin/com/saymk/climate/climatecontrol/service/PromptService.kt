@@ -8,6 +8,7 @@ import com.saymk.climate.climatecontrol.entity.ClimateNotification
 import org.springframework.stereotype.Service
 import tools.jackson.databind.ObjectMapper
 import java.math.BigDecimal
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 @Service
@@ -15,6 +16,7 @@ class PromptService(
     private val objectMapper: ObjectMapper
 ) {
     private val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+        .withZone(ZoneId.systemDefault())
 
     fun buildPrompt(notification: ClimateNotification): String {
         val report = objectMapper.readValue(notification.reportData, ClimateReport::class.java)
@@ -46,6 +48,7 @@ class PromptService(
 
         appendLine()
         appendLine("Respond in Russian. Be concise — 2-4 sentences max.")
+        appendLine("Format using Telegram HTML only: <b> for bold. Do not use Markdown (no #, *, ` symbols).")
     }
 
     private fun StringBuilder.appendMetricReport(metric: MetricReport) {

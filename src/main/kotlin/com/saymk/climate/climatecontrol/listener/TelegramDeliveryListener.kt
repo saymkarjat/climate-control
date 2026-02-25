@@ -33,6 +33,7 @@ class TelegramDeliveryListener(
             val message = SendMessage.builder()
                 .chatId(telegramProperties.chatId)
                 .text(notification.aiResponse!!)
+                .parseMode("HTML")
                 .build()
 
             telegramClient.execute(message)
