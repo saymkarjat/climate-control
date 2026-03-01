@@ -10,9 +10,7 @@ import org.springframework.scheduling.annotation.EnableScheduling
 @ConfigurationPropertiesScan
 @EnableAsync
 @EnableScheduling
-class ClimateControlApplication {
-
-}
+class ClimateControlApplication
 
 fun main(args: Array<String>) {
     runApplication<ClimateControlApplication>(*args)
